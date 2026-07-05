@@ -1,0 +1,1 @@
+{"name": "addMenu", "version": "1.0.0", "description": "添加菜品", "main": "index.js", "dependencies": {"config": "file:../common/config", "check-auth": "file:../common/check-auth"}, "author": "", "license": "ISC"}

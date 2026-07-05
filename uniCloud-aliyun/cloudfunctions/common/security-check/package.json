@@ -1,0 +1,9 @@
+{
+  "name": "security-check",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "微信内容安全检测公共模块：checkImage / checkText",
+  "dependencies": {
+    "config": "file:../common/config"
+  }
+}

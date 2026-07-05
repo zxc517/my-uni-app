@@ -1,0 +1,13 @@
+{
+  "name": "updateUser",
+  "version": "1.0.0",
+  "description": "更新用户信息/修改密码",
+  "main": "index.js",
+  "dependencies": {
+    "config": "file:../common/config",
+    "check-auth": "file:../common/check-auth",
+    "security-check": "file:../common/security-check"
+  },
+  "author": "",
+  "license": "ISC"
+}

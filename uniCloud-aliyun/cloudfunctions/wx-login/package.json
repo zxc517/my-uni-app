@@ -1,0 +1,12 @@
+{
+  "name": "wx-login",
+  "version": "1.0.0",
+  "description": "微信登录云函数",
+  "main": "index.js",
+  "dependencies": {
+    "config": "file:../common/config",
+    "check-auth": "file:../common/check-auth",
+    "security-check": "file:../common/security-check"
+  },
+  "extensions": {}
+}

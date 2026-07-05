@@ -1,0 +1,1 @@
+{"name": "resetLikes", "version": "1.0.0", "description": "重置菜品点赞数", "main": "index.js", "dependencies": {"check-auth": "file:../common/check-auth"}, "author": "", "license": "ISC"}

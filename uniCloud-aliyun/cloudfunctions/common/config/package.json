@@ -1,0 +1,6 @@
+{
+  "name": "config",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "公共配置模块：微信AppID/Secret等全局配置"
+}

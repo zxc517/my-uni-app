@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>移动端登录页 · UI 原型与设计说明</title>
+  <style>
+    :root {
+      --bg-page: #0f1219;
+      --bg-panel: #161b26;
+      --border: rgba(255, 255, 255, 0.06);
+      --text: #e8ecf4;
+      --text-muted: #8b95a8;
+      --accent: #5b8def;
+      --accent-soft: rgba(91, 141, 239, 0.15);
+      --success: #3dd68c;
+      --phone-shell: #1a1f2e;
+      --phone-screen: linear-gradient(165deg, #f6f8fc 0%, #eef1f8 100%);
+      --input-bg: #fff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-ui: "Plus Jakarta Sans", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-ui);
+      background: var(--bg-page);
+      color: var(--text);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 340px) minmax(280px, 1fr);
+      gap: clamp(16px, 2.5vw, 28px);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(12px, 2vh, 20px) clamp(16px, 3vw, 28px);
+      height: 100%;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        overflow-y: auto;
+        height: auto;
+        min-height: 100%;
+      }
+      body { overflow-y: auto; }
+    }
+
+    /* —— 设计说明面板 —— */
+    .spec {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(14px, 2vh, 18px) clamp(16px, 2vw, 20px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      min-height: 0;
+    }
+
+    .spec h1 {
+      font-size: clamp(13px, 1.4vw, 15px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec h1 span {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      flex: 1;
+      overflow: hidden;
+    }
+
+    @media (max-width: 860px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+
+    .spec-block {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+
+    .spec-block strong {
+      display: block;
+      font-size: 11px;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .spec-block ul {
+      margin: 0;
+      padding-left: 14px;
+    }
+
+    .spec-block li { margin-bottom: 2px; }
+
+    .color-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: default;
+    }
+
+    .spec-footer {
+      font-size: 10px;
+      color: var(--text-muted);
+      opacity: 0.85;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    /* —— 手机外框 —— */
+    .device-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .phone {
+      width: min(100%, 320px);
+      aspect-ratio: 9 / 19;
+      max-height: min(92vh, 640px);
+      background: var(--phone-shell);
+      border-radius: 36px;
+      padding: 10px;
+      box-shadow:
+        var(--shadow),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+      position: relative;
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88px;
+      height: 24px;
+      background: #0d1018;
+      border-radius: 14px;
+      z-index: 2;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      background: var(--phone-screen);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status-bar {
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 22px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a1d26;
+    }
+
+    .status-bar .time { letter-spacing: -0.02em; }
+    .status-icons { display: flex; gap: 4px; align-items: center; font-size: 11px; opacity: 0.85; }
+
+    .login-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 22px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 12px 0 20px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, #5b8def 0%, #7c5ce7 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(91, 141, 239, 0.35);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .logo:active { transform: scale(0.94); }
+
+    .hero h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #12151c;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: #6b7289;
+      line-height: 1.4;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3d4454;
+      margin-bottom: 6px;
+      margin-left: 2px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 48px;
+      border: 1.5px solid #e2e6ef;
+      border-radius: var(--radius-md);
+      padding: 0 44px 0 14px;
+      font-size: 15px;
+      font-family: inherit;
+      background: var(--input-bg);
+      color: #12151c;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-wrap input::placeholder {
+      color: #a8b0c4;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .input-wrap.password input {
+      padding-right: 48px;
+      letter-spacing: 0.02em;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8b95a8;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .toggle-pw:hover {
+      color: #5b8def;
+      background: rgba(91, 141, 239, 0.08);
+    }
+
+    .toggle-pw:active { transform: translateY(-50%) scale(0.92); }
+
+    .row-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -4px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 4px 2px;
+      font-family: inherit;
+    }
+
+    .link-btn:hover { text-decoration: underline; }
+
+    .btn-primary {
+      margin-top: 6px;
+      height: 50px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #5b8def 0%, #6366f1 55%, #7c5ce7 100%);
+      box-shadow: 0 10px 28px rgba(91, 141, 239, 0.4);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 36px rgba(91, 141, 239, 0.48);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.75;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-primary .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(0);
+      animation: ripple 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .toast {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      text-align: center;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.ok {
+      background: rgba(61, 214, 140, 0.15);
+      color: #0d7a4d;
+    }
+
+    .toast.err {
+      background: rgba(239, 91, 91, 0.12);
+      color: #c42b2b;
+    }
+
+    .field.shake .input-wrap input {
+      animation: shake 0.45s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .home-indicator {
+      height: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 6px;
+    }
+
+    .home-indicator span {
+      width: 120px;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 999px;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="layout">
+    <div class="device-wrap">
+      <div class="phone" aria-label="移动端预览">
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span class="time" id="clock">9:41</span>
+            <div class="status-icons" aria-hidden="true">
+              <span>●●●●</span>
+              <span>📶</span>
+              <span>🔋</span>
+            </div>
+          </div>
+          <div class="login-scroll">
+            <div class="hero">
+              <div class="logo" id="logoTap" title="点击有微动效">◆</div>
+              <h2>欢迎回来</h2>
+              <p>使用账号与密码登录，继续你的旅程</p>
+            </div>
+            <form class="form" id="loginForm" novalidate>
+              <div class="field" id="fieldUser">
+                <label for="account">账号</label>
+                <div class="input-wrap">
+                  <input id="account" name="account" type="text" autocomplete="username" placeholder="手机号 / 邮箱 / 用户名" />
+                </div>
+              </div>
+              <div class="field password" id="fieldPw">
+                <label for="password">密码</label>
+                <div class="input-wrap password">
+                  <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" />
+                  <button type="button" class="toggle-pw" id="togglePw" aria-label="显示或隐藏密码" title="显示/隐藏密码">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="link-btn" id="forgotDemo">忘记密码？</button>
+              </div>
+              <button type="submit" class="btn-primary" id="submitBtn">登录</button>
+              <div class="toast" id="toast" role="status"></div>
+            </form>
+          </div>
+          <div class="home-indicator"><span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="spec">
+      <h1>登录页 UI 原型 <span>一屏稿</span></h1>
+      <div class="spec-grid">
+        <div class="spec-block">
+          <strong>布局与一屏策略</strong>
+          <ul>
+            <li>左侧为 320px 级手机框 + 刘海，打开网页即「移动端预览」。</li>
+            <li>首屏聚焦：Logo、标题、双字段、主按钮纵向 rhythm，减少滚动。</li>
+            <li>右侧为设计说明，与原型同屏便于评审与截图。</li>
+          </ul>
+        </div>
+        <div class="spec-block">
+          <strong>视觉与层级</strong>
+          <ul>
+            <li>浅色界面 + 深色外框对比，突出内容区。</li>
+            <li>主色渐变（蓝 → 靛 → 紫）用于 Logo 与主按钮，建立品牌锚点。</li>
+            <li>标题字重 700、辅助文案降饱和灰，形成清晰信息层级。</li>
+          </ul>
+        </div>
+        <div class="spec-block">
+          <strong>色彩系统</strong>
+          <div class="color-row" title="色板">
+            <span class="swatch" style="background:#5b8def" title="主色"></span>
+            <span class="swatch" style="background:#7c5ce7" title="辅色"></span>
+            <span class="swatch" style="background:#f6f8fc" title="背景"></span>
+            <span class="swatch" style="background:#12151c" title="主文案"></span>
+            <span class="swatch" style="background:#6b7289" title="次要文案"></span>
+          </div>
+          <ul style="margin-top:6px">
+            <li>输入聚焦环使用主色 15% 透明填充，避免刺眼描边。</li>
+          </ul>
+        </div>
+        <div class="spec-block">
+          <strong>交互说明（可点）</strong>
+          <ul>
+            <li><b>显示密码</b>：眼形区域切换 text/password。</li>
+            <li><b>登录</b>：空字段时输入框抖动 + 错误 Toast；有内容时模拟成功与加载态。</li>
+            <li><b>忘记密码</b>：演示 Toast 反馈。</li>
+            <li><b>Logo</b>：弹性缩放，强化可点感知。</li>
+          </ul>
+        </div>
+        <div class="spec-block">
+          <strong>组件规范</strong>
+          <ul>
+            <li>输入高度 48px、主按钮 50px、圆角 12–14px。</li>
+            <li>主按钮投影与渐变方向一致，hover 加深投影。</li>
+            <li>底部 Home 指示条贴近 iOS 手势区隐喻。</li>
+          </ul>
+        </div>
+        <div class="spec-block">
+          <strong>无障碍与表单</strong>
+          <ul>
+            <li>label 与 input 显式关联；密码切换带 aria-label。</li>
+            <li>提交状态按钮 disabled + 文案「登录中…」避免重复提交。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="spec-footer">本文件为静态高保真原型，可直接用浏览器打开；交付时可对照右侧说明还原到 uni-app / 小程序 / 原生。</p>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      var clock = document.getElementById("clock");
+      function tick() {
+        var d = new Date();
+        var h = d.getHours();
+        var m = d.getMinutes();
+        clock.textContent = h + ":" + (m < 10 ? "0" : "") + m;
+      }
+      tick();
+      setInterval(tick, 30000);
+
+      var pw = document.getElementById("password");
+      var toggle = document.getElementById("togglePw");
+      var visible = false;
+      toggle.addEventListener("click", function () {
+        visible = !visible;
+        pw.type = visible ? "text" : "password";
+        toggle.setAttribute("aria-label", visible ? "隐藏密码" : "显示密码");
+      });
+
+      var form = document.getElementById("loginForm");
+      var toast = document.getElementById("toast");
+      var submitBtn = document.getElementById("submitBtn");
+      var fieldUser = document.getElementById("fieldUser");
+      var fieldPw = document.getElementById("fieldPw");
+      var account = document.getElementById("account");
+
+      function showToast(msg, type) {
+        toast.textContent = msg;
+        toast.className = "toast show " + (type || "");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      function ripple(el, e) {
+        var r = document.createElement("span");
+        r.className = "ripple";
+        var rect = el.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height);
+        r.style.width = r.style.height = size + "px";
+        r.style.left = e.clientX - rect.left - size / 2 + "px";
+        r.style.top = e.clientY - rect.top - size / 2 + "px";
+        el.appendChild(r);
+        setTimeout(function () { r.remove(); }, 600);
+      }
+
+      submitBtn.addEventListener("click", function (e) {
+        if (submitBtn.disabled) return;
+        ripple(submitBtn, e);
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        fieldUser.classList.remove("shake");
+        fieldPw.classList.remove("shake");
+        void fieldUser.offsetWidth;
+
+        var u = account.value.trim();
+        var p = pw.value;
+        if (!u || !p) {
+          if (!u) fieldUser.classList.add("shake");
+          if (!p) fieldPw.classList.add("shake");
+          showToast("请填写账号和密码", "err");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        var oldText = submitBtn.textContent;
+        submitBtn.textContent = "登录中…";
+
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = oldText;
+          showToast("演示：登录成功", "ok");
+        }, 900);
+      });
+
+      document.getElementById("forgotDemo").addEventListener("click", function () {
+        showToast("演示：请联系管理员重置密码", "ok");
+      });
+
+      document.getElementById("logoTap").addEventListener("click", function () {
+        this.style.transform = "scale(1.08) rotate(-3deg)";
+        var self = this;
+        setTimeout(function () {
+          self.style.transform = "";
+        }, 200);
+      });
+    })();
+  </script>
+</body>
+</html>

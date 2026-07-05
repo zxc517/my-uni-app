@@ -1,0 +1,1 @@
+{"name": "addRecipe", "version": "1.0.0", "description": "添加食谱", "main": "index.js", "dependencies": {"check-auth": "file:../common/check-auth"}, "author": "", "license": "ISC"}

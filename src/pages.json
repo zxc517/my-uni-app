@@ -1,0 +1,103 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "食谱"
+			}
+		},
+		{
+			"path": "pages/login/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		},
+
+		{
+			"path": "pages/menu/menu",
+			"style": {
+				"navigationBarTitleText": "菜单"
+			}
+		},
+		{
+			"path": "pages/menu/add-menu",
+			"style": {
+				"navigationBarTitleText": "添加菜谱"
+			}
+		},
+		{
+			"path": "pages/menu/edit-menu",
+			"style": {
+				"navigationBarTitleText": "修改菜谱"
+			}
+		},
+		{
+			"path": "pages/profile/profile",
+			"style": {
+				"navigationBarTitleText": "个人中心"
+			}
+		},
+		{
+			"path": "pages/recipe/edit-recipe",
+			"style": {
+				"navigationBarTitleText": "编辑食谱"
+			}
+		},
+		{
+			"path": "pages/profile/like-manage",
+			"style": {
+				"navigationBarTitleText": "点赞管理"
+			}
+		},
+		{
+			"path": "pages/agreement/agreement",
+			"style": {
+				"navigationBarTitleText": "用户协议"
+			}
+		},
+		{
+			"path": "pages/privacy/privacy",
+			"style": {
+				"navigationBarTitleText": "隐私政策"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "食堂菜谱管理",
+		"navigationBarBackgroundColor": "#ffffff",
+		"backgroundColor": "#f5f5f5"
+	},
+	"tabBar": {
+		"color": "#94a3b8",
+		"selectedColor": "#667eea",
+		"borderStyle": "white",
+		"backgroundColor": "#ffffff",
+		"height": "60px",
+		"fontSize": "14px",
+		"iconWidth": "30px",
+		"iconHeight": "30px",
+		"spacing": "8px",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"text": "食谱",
+				"iconPath": "static/tab/recipe.png",
+				"selectedIconPath": "static/tab/recipe-active.png"
+			},
+			{
+				"pagePath": "pages/menu/menu",
+				"text": "菜单",
+				"iconPath": "static/tab/menu.png",
+				"selectedIconPath": "static/tab/menu-active.png"
+			},
+			{
+				"pagePath": "pages/profile/profile",
+				"text": "个人中心",
+				"iconPath": "static/tab/profile.png",
+				"selectedIconPath": "static/tab/profile-active.png"
+			}
+		]
+	}
+}

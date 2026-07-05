@@ -1,0 +1,9 @@
+{
+  "name": "getMenu",
+  "version": "1.0.0",
+  "description": "获取菜单列表",
+  "main": "index.js",
+  "dependencies": {},
+  "author": "",
+  "license": "ISC"
+}

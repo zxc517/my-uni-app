@@ -1,0 +1,13 @@
+{
+  "name": "register",
+  "version": "1.0.0",
+  "description": "注册接口",
+  "main": "index.js",
+  "dependencies": {
+    "config": "file:../common/config",
+    "check-auth": "file:../common/check-auth",
+    "security-check": "file:../common/security-check"
+  },
+  "author": "",
+  "license": "ISC"
+}
