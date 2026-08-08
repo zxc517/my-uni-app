@@ -236,7 +236,7 @@ export default {
   },
   onLoad() {
     if (isLoggedIn()) {
-      uni.switchTab({ url: '/pages/index/index' })
+      uni.switchTab({ url: '/pages/menu/menu' })
       return
     }
     this.loadRememberedUser()
@@ -254,7 +254,7 @@ export default {
         uni.showToast({ title: '请先阅读并同意用户协议和隐私政策', icon: 'none' })
         return
       }
-      uni.switchTab({ url: '/pages/index/index' })
+      uni.switchTab({ url: '/pages/menu/menu' })
     },
 
     loadRememberedUser() {
@@ -289,7 +289,7 @@ export default {
         }
         clearCache()
         uni.showToast({ title: '登录成功', icon: 'success', duration: 1000 })
-        setTimeout(() => uni.switchTab({ url: '/pages/index/index' }), 1000)
+        setTimeout(() => uni.switchTab({ url: '/pages/menu/menu' }), 1000)
       } catch (e) {
         uni.showToast({ title: e.message || '登录失败，请检查用户名或密码', icon: 'none' })
       } finally {
@@ -386,7 +386,7 @@ export default {
         setLoginState(data.token, data.user)
         clearCache()
         uni.showToast({ title: '登录成功', icon: 'success', duration: 1000 })
-        setTimeout(() => uni.switchTab({ url: '/pages/index/index' }), 1000)
+        setTimeout(() => uni.switchTab({ url: '/pages/menu/menu' }), 1000)
       } catch (e) {
         if (e.code === 403) {
           uni.showModal({

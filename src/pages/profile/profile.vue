@@ -34,6 +34,14 @@
     </view>
     
     <view class="profile-card">
+      <view class="card-item" @click="goMenuEdit">
+        <view class="card-icon">🍽️</view>
+        <view class="card-content">
+          <text class="card-title">编辑菜单</text>
+          <text class="card-desc">添加、修改、删除菜品</text>
+        </view>
+        <text class="card-arrow">›</text>
+      </view>
       <view class="card-item" @click="goEditRecipe">
         <view class="card-icon">📝</view>
         <view class="card-content">
@@ -242,6 +250,23 @@ export default {
         this.userInfo.role = ''
         this.userInfo.avatar = ''
       }
+    },
+    goMenuEdit() {
+      if (!this.isAdmin) {
+        uni.showModal({
+          title: '提示',
+          content: '需要管理员权限',
+          showCancel: false
+        })
+        return
+      }
+      uni.navigateTo({
+        url: '/pages/profile/menu-edit',
+        fail: (err) => {
+          console.error('跳转失败:', err)
+          uni.showToast({ title: '跳转失败', icon: 'none' })
+        }
+      })
     },
     goEditRecipe() {
       if (!this.isAdmin) {

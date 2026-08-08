@@ -35,6 +35,8 @@ exports.main = async (event, context) => {
     const page = parseInt(event.page) || 1
     const pageSize = parseInt(event.pageSize) || 20
     const skip = (page - 1) * pageSize
+    const sortBy = event.sortBy || 'created_at'
+    const sortOrder = event.sortOrder || 'asc'
 
     let baseQuery = db.collection('recipes')
     if (category && category !== '全部') {
@@ -45,7 +47,7 @@ exports.main = async (event, context) => {
     const total = countResult.total || 0
 
     const result = await baseQuery
-      .orderBy('created_at', 'asc')
+      .orderBy(sortBy, sortOrder)
       .skip(skip)
       .limit(pageSize)
       .get()

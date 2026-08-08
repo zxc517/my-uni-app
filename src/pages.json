@@ -1,6 +1,12 @@
 {
 	"pages": [
 		{
+			"path": "pages/menu/menu",
+			"style": {
+				"navigationBarTitleText": "排行榜"
+			}
+		},
+		{
 			"path": "pages/index/index",
 			"style": {
 				"navigationBarTitleText": "食谱"
@@ -14,12 +20,6 @@
 			}
 		},
 
-		{
-			"path": "pages/menu/menu",
-			"style": {
-				"navigationBarTitleText": "菜单"
-			}
-		},
 		{
 			"path": "pages/menu/add-menu",
 			"style": {
@@ -48,6 +48,12 @@
 			"path": "pages/profile/like-manage",
 			"style": {
 				"navigationBarTitleText": "点赞管理"
+			}
+		},
+		{
+			"path": "pages/profile/menu-edit",
+			"style": {
+				"navigationBarTitleText": "编辑菜单"
 			}
 		},
 		{
@@ -88,7 +94,7 @@
 			},
 			{
 				"pagePath": "pages/menu/menu",
-				"text": "菜单",
+				"text": "排行榜",
 				"iconPath": "static/tab/menu.png",
 				"selectedIconPath": "static/tab/menu-active.png"
 			},
