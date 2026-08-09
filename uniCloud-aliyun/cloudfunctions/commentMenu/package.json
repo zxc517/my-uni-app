@@ -1,0 +1,12 @@
+{
+  "name": "commentMenu",
+  "version": "1.0.0",
+  "description": "菜品评论",
+  "main": "index.js",
+  "dependencies": {
+    "check-auth": "file:../common/check-auth",
+    "security-check": "file:../common/security-check"
+  },
+  "author": "",
+  "license": "ISC"
+}
