@@ -16,21 +16,25 @@
         <text class="logo-subtitle">记录每一餐的美好</text>
       </view>
 
-      <!-- 微信登录（主要方式） -->
-      <button class="wx-login-btn" :loading="wxLoading" :disabled="wxLoading" @click="handleWxLogin">
-        <text class="wx-btn-icon">💬</text>
-        <text>{{ wxLoading ? '登录中...' : '微信登录' }}</text>
-      </button>
+      <!-- ===== 模式一：微信登录（默认） ===== -->
+      <view v-if="!showAccountLogin" class="wx-section">
+        <button class="wx-login-btn" :loading="wxLoading" :disabled="wxLoading" @click="handleWxLogin">
+          <text class="wx-btn-icon">💬</text>
+          <text>{{ wxLoading ? '登录中...' : '微信登录' }}</text>
+        </button>
 
-      <!-- 分隔线 -->
-      <view class="divider">
-        <view class="divider-line"></view>
-        <text class="divider-text">或使用账号密码</text>
-        <view class="divider-line"></view>
+        <view class="account-toggle" @click="showAccountLogin = true">
+          <text class="account-toggle-text">账号密码登录</text>
+        </view>
       </view>
 
-      <!-- 账号密码登录 -->
-      <view class="account-section">
+      <!-- ===== 模式二：账号密码登录（点击展开） ===== -->
+      <view v-else class="account-section">
+        <view class="back-to-wx" @click="backToWxLogin">
+          <text class="back-icon">←</text>
+          <text class="back-text">返回微信登录</text>
+        </view>
+
         <view class="form-item">
           <view class="input-wrapper" :class="{ focused: focusField === 'username', filled: loginForm.username }">
             <text class="input-icon">👤</text>
@@ -209,6 +213,7 @@ export default {
   data() {
     return {
       showRegister: false,
+      showAccountLogin: false,
       focusField: '',
       loginLoading: false,
       wxLoading: false,
@@ -247,6 +252,12 @@ export default {
       if (!this.showRegister) {
         this.registerForm = { username: '', password: '', confirmPassword: '' }
       }
+    },
+
+    backToWxLogin() {
+      this.showAccountLogin = false
+      this.showRegister = false
+      this.registerForm = { username: '', password: '', confirmPassword: '' }
     },
 
     skipLogin() {
@@ -530,28 +541,57 @@ export default {
   .wx-btn-icon { font-size: 38rpx; }
 }
 
-// ========== 分隔线 ==========
+// ========== 微信登录区 + 账号入口 ==========
 
-.divider {
+.wx-section {
+  margin-bottom: 8rpx;
+}
+
+.account-toggle {
+  margin-top: 28rpx;
+  height: 76rpx;
   display: flex;
   align-items: center;
-  margin: 32rpx 0 24rpx;
-  .divider-line {
-    flex: 1;
-    height: 1rpx;
-    background: #e2e8f0;
-  }
-  .divider-text {
-    padding: 0 24rpx;
-    font-size: 24rpx;
-    color: #94a3b8;
-    white-space: nowrap;
-  }
+  justify-content: center;
+  transition: all 0.2s ease;
+  &:active .account-toggle-text { color: #4f46e5; }
+}
+.account-toggle-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #6366f1;
+  letter-spacing: 1rpx;
+  border-bottom: 2rpx solid rgba(99, 102, 241, 0.3);
+  padding-bottom: 4rpx;
+}
+
+// ========== 返回微信登录 ==========
+
+.back-to-wx {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28rpx;
+  padding: 4rpx 0;
+  &:active .back-text { color: #4f46e5; }
+}
+.back-icon {
+  font-size: 30rpx;
+  color: #6366f1;
+  margin-right: 8rpx;
+  font-weight: 500;
+}
+.back-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #6366f1;
+  transition: color 0.2s ease;
 }
 
 // ========== 账号区域 ==========
 
 .account-section {
+  margin-top: 4rpx;
+  animation: slideUp 0.3s ease-out;
   .form-item {
     margin-bottom: 20rpx;
   }
